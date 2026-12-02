@@ -2771,7 +2771,7 @@ var LinkTooltip = class {
     this.currentLink = null;
   }
 };
-var _OverType = class _OverType2 {
+var _OverType = class _OverType {
   constructor(target, options = {}) {
     let elements;
     if (typeof target === "string") {
@@ -2794,10 +2794,10 @@ var _OverType = class _OverType2 {
         element.overTypeInstance.reinit(options);
         return element.overTypeInstance;
       }
-      const instance = Object.create(_OverType2.prototype);
+      const instance = Object.create(_OverType.prototype);
       instance._init(element, options);
       element.overTypeInstance = instance;
-      _OverType2.instances.set(element, instance);
+      _OverType.instances.set(element, instance);
       return instance;
     });
     return instances;
@@ -2806,10 +2806,10 @@ var _OverType = class _OverType2 {
     this.element = element;
     this.instanceTheme = options.theme || null;
     this.options = this._mergeOptions(options);
-    this.instanceId = ++_OverType2.instanceCount;
+    this.instanceId = ++_OverType.instanceCount;
     this.initialized = false;
-    _OverType2.injectStyles();
-    _OverType2.initGlobalListeners();
+    _OverType.injectStyles();
+    _OverType.initGlobalListeners();
     const container = element.querySelector(".overtype-container");
     const wrapper = element.querySelector(".overtype-wrapper");
     if (container || wrapper) {
@@ -2875,7 +2875,7 @@ var _OverType = class _OverType2 {
       this.wrapper = wrapper;
       this.container = document.createElement("div");
       this.container.className = "overtype-container";
-      const themeToUse = this.instanceTheme || _OverType2.currentTheme || solar;
+      const themeToUse = this.instanceTheme || _OverType.currentTheme || solar;
       const themeName = typeof themeToUse === "string" ? themeToUse : themeToUse.name;
       if (themeName) {
         this.container.setAttribute("data-theme", themeName);
@@ -2936,7 +2936,7 @@ var _OverType = class _OverType2 {
   _createDOM() {
     this.container = document.createElement("div");
     this.container.className = "overtype-container";
-    const themeToUse = this.instanceTheme || _OverType2.currentTheme || solar;
+    const themeToUse = this.instanceTheme || _OverType.currentTheme || solar;
     const themeName = typeof themeToUse === "string" ? themeToUse : themeToUse.name;
     if (themeName) {
       this.container.setAttribute("data-theme", themeName);
@@ -3357,7 +3357,7 @@ var _OverType = class _OverType2 {
   }
   destroy() {
     this.element.overTypeInstance = null;
-    _OverType2.instances.delete(this.element);
+    _OverType.instances.delete(this.element);
     if (this.shortcuts) {
       this.shortcuts.destroy();
     }
@@ -3369,42 +3369,42 @@ var _OverType = class _OverType2 {
     this.initialized = false;
   }
   static init(target, options = {}) {
-    return new _OverType2(target, options);
+    return new _OverType(target, options);
   }
   static getInstance(element) {
-    return element.overTypeInstance || _OverType2.instances.get(element) || null;
+    return element.overTypeInstance || _OverType.instances.get(element) || null;
   }
   static destroyAll() {
     const elements = document.querySelectorAll("[data-overtype-instance]");
     elements.forEach((element) => {
-      const instance = _OverType2.getInstance(element);
+      const instance = _OverType.getInstance(element);
       if (instance) {
         instance.destroy();
       }
     });
   }
   static injectStyles(force = false) {
-    if (_OverType2.stylesInjected && !force)
+    if (_OverType.stylesInjected && !force)
       return;
     const existing = document.querySelector("style.overtype-styles");
     if (existing) {
       existing.remove();
     }
-    const theme = _OverType2.currentTheme || solar;
+    const theme = _OverType.currentTheme || solar;
     const styles = generateStyles({ theme });
     const styleEl = document.createElement("style");
     styleEl.className = "overtype-styles";
     styleEl.textContent = styles;
     document.head.appendChild(styleEl);
-    _OverType2.stylesInjected = true;
+    _OverType.stylesInjected = true;
   }
   static setTheme(theme, customColors = null) {
     let themeObj = typeof theme === "string" ? getTheme(theme) : theme;
     if (customColors) {
       themeObj = mergeTheme(themeObj, customColors);
     }
-    _OverType2.currentTheme = themeObj;
-    _OverType2.injectStyles(true);
+    _OverType.currentTheme = themeObj;
+    _OverType.injectStyles(true);
     document.querySelectorAll(".overtype-container").forEach((container) => {
       const themeName = typeof themeObj === "string" ? themeObj : themeObj.name;
       if (themeName) {
@@ -3425,7 +3425,7 @@ var _OverType = class _OverType2 {
     });
   }
   static initGlobalListeners() {
-    if (_OverType2.globalListenersInitialized)
+    if (_OverType.globalListenersInitialized)
       return;
     document.addEventListener("input", (e) => {
       if (e.target && e.target.classList && e.target.classList.contains("overtype-input")) {
@@ -3467,7 +3467,7 @@ var _OverType = class _OverType2 {
         }
       }
     });
-    _OverType2.globalListenersInitialized = true;
+    _OverType.globalListenersInitialized = true;
   }
 };
 __publicField(_OverType, "instances", /* @__PURE__ */ new WeakMap);
@@ -3618,9 +3618,9 @@ window.addEventListener("keydown", function(e) {
   }
 });
 function openHandler() {
-  const loadButton2 = document.getElementById("loadButton");
-  if (loadButton2) {
-    loadButton2.click();
+  const loadButton = document.getElementById("loadButton");
+  if (loadButton) {
+    loadButton.click();
   }
 }
 function saveHandler() {
